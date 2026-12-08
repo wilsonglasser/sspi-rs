@@ -26,7 +26,9 @@ time = { version = "0.3", default-features = false, features = [
     "formatting",
 ] }
 uuid = { version = "1.23", default-features = false }
-flate2 = { version = "1.1", default-features = false }
+# The pure-Rust backend everywhere: a C zlib here switches flate2 to it
+# for every crate in a build that links winscard (feature unification).
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 rsa = { version = "0.10.0", default-features = false, features = ["hazmat", "pkcs1v15"] }
 sha1 = { version = "0.11", default-features = false }
 base64 = { version = "0.23", optional = true }
@@ -36,12 +38,6 @@ num-traits = { version = "0.2", default-features = false }
 crypto-bigint = { version = "0.7", default-features = false, features = ["alloc"] }
 widestring = "1.2"
 
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-flate2 = { version = "1.1", default-features = false, features = ["zlib"] }
-
-# Apple Clang cannot use system zlib for wasm32-unknown-unknown
-[target.'cfg(target_arch = "wasm32")'.dependencies]
-flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 
 [dev-dependencies]
 proptest = "1.6"
