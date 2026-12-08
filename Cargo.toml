@@ -126,7 +126,7 @@ uuid = { version = "1.23", default-features = true, features = ["v4"] }
 # `rt-multi-thread` feature is required for `tokio::task::block_in_place` function.
 tokio = { version = "1.52", optional = true, features = ["time", "rt", "rt-multi-thread"] }
 winscard = { workspace = true, optional = true }
-rsa = { version = "=0.10.0-rc.18", default-features = false }
+rsa = { version = "0.10.0", default-features = false, features = ["pkcs1v15"] }
 tracing = { version = "0.1", default-features = true }
 serde = "1"
 picky-krb = "0.12"
@@ -174,7 +174,7 @@ tokio = { version = "1.52", features = ["time", "rt", "rt-multi-thread"] }
 # Pin transitive dependencies
 # TODO: Remove when stable versions will be released
 # RustCrypto crates
-pkcs1 = "=0.8.0-rc.4"
+pkcs1 = "0.8.0"
 
 [dev-dependencies]
 base64 = "0.23"
@@ -236,3 +236,12 @@ opt-level = 3
 opt-level = 3
 [profile.ffi-production.package.hmac]
 opt-level = 3
+
+# rsa 0.10.0 / pkcs1 0.8.0 need picky's matching bump (wilsonglasser/picky-rs,
+# branch oryxis); every picky-rs crate is patched so they unify.
+[patch.crates-io]
+picky = { git = "https://github.com/wilsonglasser/picky-rs", branch = "oryxis" }
+picky-asn1 = { git = "https://github.com/wilsonglasser/picky-rs", branch = "oryxis" }
+picky-asn1-der = { git = "https://github.com/wilsonglasser/picky-rs", branch = "oryxis" }
+picky-asn1-x509 = { git = "https://github.com/wilsonglasser/picky-rs", branch = "oryxis" }
+picky-krb = { git = "https://github.com/wilsonglasser/picky-rs", branch = "oryxis" }

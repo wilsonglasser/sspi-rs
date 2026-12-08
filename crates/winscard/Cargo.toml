@@ -27,7 +27,7 @@ time = { version = "0.3", default-features = false, features = [
 ] }
 uuid = { version = "1.23", default-features = false }
 flate2 = { version = "1.1", default-features = false }
-rsa = { version = "=0.10.0-rc.18", default-features = false, features = ["hazmat"] }
+rsa = { version = "0.10.0", default-features = false, features = ["hazmat", "pkcs1v15"] }
 sha1 = { version = "0.11", default-features = false }
 base64 = { version = "0.23", optional = true }
 picky-asn1-der = { version = "0.5", optional = true }
