@@ -92,7 +92,7 @@ dpapi-native-transport = { version = "0.1.0", path = "crates/dpapi-native-transp
 default = ["aws-lc-rs"]
 
 # Enable reqwest for HTTP requests.
-network_client = ["dep:reqwest", "dep:portpicker", "dep:rustls-native-certs", "__rustls-used"]
+network_client = ["dep:reqwest", "dep:rustls-native-certs", "__rustls-used"]
 # KDC discovery by querying DNS records.
 dns_resolver = ["dep:hickory-resolver", "dep:hickory-proto","dep:tokio"]
 # TSSSP should be used only on Windows as a native CredSSP replacement.
@@ -102,7 +102,7 @@ scard = ["dep:winscard", "dep:cryptoki"]
 # Use AWS LC as TLS cryptography provider.
 aws-lc-rs = ["rustls?/aws-lc-rs", "__install-crypto-provider"]
 # Use ring as TLS cryptography provider.
-ring = ["rustls?/ring", "reqwest?/rustls-tls-native-roots", "__install-crypto-provider"]
+ring = ["rustls?/ring", "__install-crypto-provider"]
 
 # Internal (PRIVATE!) features. Do not rely on these whatsoever. They may disappear at anytime.
 
@@ -143,10 +143,9 @@ md-5 = "0.11"
 md4 = "0.11"
 oid = "0.2"
 
-reqwest = { version = "0.12", optional = true, default-features = false, features = ["blocking", "rustls-tls-no-provider"] }
+reqwest = { version = "0.13", optional = true, default-features = false, features = ["blocking", "rustls-no-provider"] }
 hickory-resolver = { version = "0.25", optional = true }
 hickory-proto = { version = "0.25", optional = true }
-portpicker = { version = "0.1", optional = true }
 rustls = { version = "0.23", optional = true, default-features = false, features = ["logging", "std", "tls12"] }
 rustls-native-certs = { version = "0.8", optional = true }
 zeroize = { version = "1.8", features = ["zeroize_derive"] }

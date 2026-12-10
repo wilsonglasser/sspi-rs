@@ -119,9 +119,8 @@ pub mod reqwest_network_client {
         }
 
         fn send_udp(&self, url: &Url, data: &[u8]) -> Result<Vec<u8>> {
-            let port =
-                portpicker::pick_unused_port().ok_or_else(|| Error::new(ErrorKind::InternalError, "No free ports"))?;
-            let udp_socket = UdpSocket::bind((IpAddr::V4(Ipv4Addr::LOCALHOST), port))?;
+            // Port 0: the system picks a free one.
+            let udp_socket = UdpSocket::bind((IpAddr::V4(Ipv4Addr::LOCALHOST), 0))?;
             udp_socket
                 .set_read_timeout(Some(KDC_CONNECT_TIMEOUT))
                 .map_err(|e| Error::new(ErrorKind::NoAuthenticatingAuthority, format!("{e:?}")))?;
